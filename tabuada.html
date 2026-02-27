@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Painel de tabuadas</title>
+    <style>
+        .tabuada-bloco { display: inline-block; margin: 10px; border: 1px solid #ccc; vertical-align: top;}
+    </style>
+</head>
+<body>
+    <h2>Tabuada Dinâmica</h2>
+
+    <button onclick="gerarTodasTabuadas()">Gerar Todas as Tabuadas</button>
+   
+    <div id="resultado"></div>
+
+    <script>
+        function gerarTodasTabuadas() {
+            
+            let painel = document.getElementById("resultado");
+
+            let conteudoFinal
+
+            for (let t = 1; t <= 10; t++) {
+
+                conteudoFinal += "<div class= 'tabuada-bloco'><h3>Tabuada do " + t + "</h3>";
+
+                    for (let i = 1; i <=10; i++) {
+                        let resultado = t;
+
+                        resultado *=i;
+
+                        conteudoFinal += t + "x" + i + "=" + resultado + "<br>";
+
+                    }
+
+                    conteudoFinal += "</div>";
+            }
+
+            painel.innerHTML = conteudoFinal;
+        }
+    </script>
+</body>
+</html>
